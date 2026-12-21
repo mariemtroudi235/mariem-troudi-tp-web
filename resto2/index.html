@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Tavola Verde | Restaurant italien</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a class="logo" href="#accueil">La Tavola Verde</a>
+    <button type="button" id="btn-menu" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#accueil">Accueil</a>
+      <a href="#menu">Menu</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reservation">Réservation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accueil" class="deux-colonnes">
+      <div>
+        <h1>La cuisine italienne, comme à la maison</h1>
+        <p>Des pâtes fraîches, des pizzas dorées et des desserts préparés chaque jour.</p>
+        <a class="bouton" href="#reservation">Réserver une table</a>
+      </div>
+      <img class="grande-image" src="images/restaurant.jpg" alt="Salle du restaurant La Tavola Verde">
+    </section>
+
+    <section id="menu">
+      <h2>Notre menu</h2>
+      <div class="grille">
+        <article class="plat">
+          <img src="images/pizza.jpg" alt="Pizza Margherita">
+          <div><h3>Pizza Margherita</h3><p>Tomate, mozzarella et basilic frais.</p><strong>18 DT</strong></div>
+        </article>
+        <article class="plat">
+          <img src="images/pates.jpg" alt="Tagliatelles à la tomate">
+          <div><h3>Tagliatelles al pomodoro</h3><p>Pâtes fraîches et sauce tomate maison.</p><strong>22 DT</strong></div>
+        </article>
+        <article class="plat">
+          <img src="images/salade.jpg" alt="Salade Caprese">
+          <div><h3>Salade Caprese</h3><p>Tomates, mozzarella, basilic et huile d'olive.</p><strong>15 DT</strong></div>
+        </article>
+        <article class="plat">
+          <img src="images/tiramisu.jpg" alt="Tiramisu">
+          <div><h3>Tiramisu</h3><p>Mascarpone, café et cacao.</p><strong>12 DT</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <h2>À propos de nous</h2>
+      <p>La Tavola Verde est née d'une idée simple : réunir les familles et les amis autour d'une cuisine italienne généreuse. Notre équipe choisit des produits frais et prépare la pâte chaque matin.</p>
+    </section>
+
+    <section id="reservation">
+      <h2>Réservation</h2>
+      <form id="formulaire" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom">
+        <label for="date">Date</label>
+        <input type="date" id="date">
+        <label for="personnes">Nombre de personnes (1 à 12)</label>
+        <input type="number" id="personnes" min="1" max="12">
+        <button type="submit" class="bouton">Réserver</button>
+        <p id="resultat" role="status"></p>
+      </form>
+    </section>
+
+    <section id="contact">
+      <h2>Contact et horaires</h2>
+      <address>
+        12, rue des Oliviers, Tunis (adresse fictive)<br>
+        Téléphone : +216 00 000 000
+      </address>
+      <p>Mardi au dimanche : de 12h à 23h<br>Lundi : fermé</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://www.facebook.com">Facebook</a> <a href="https://www.instagram.com">Instagram</a></p>
+    <p>© 2026 La Tavola Verde, restaurant imaginaire.</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

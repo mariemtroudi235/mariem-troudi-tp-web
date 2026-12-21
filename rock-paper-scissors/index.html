@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rock Paper Scissors</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Rock Paper Scissors</h1>
+
+    <label class="mode"><input type="checkbox" id="first-to-five"> First to 5 mode</label>
+
+    <section class="scores" aria-label="Scores">
+      <p>You <strong id="player-score">0</strong></p>
+      <p>Computer <strong id="computer-score">0</strong></p>
+    </section>
+
+    <section class="choices" aria-label="Choose your move">
+      <button type="button" class="choice" data-choice="Rock"><span>✊</span>Rock</button>
+      <button type="button" class="choice" data-choice="Paper"><span>✋</span>Paper</button>
+      <button type="button" class="choice" data-choice="Scissors"><span>✌️</span>Scissors</button>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <p id="moves"></p>
+      <h2 id="message">Pick your move!</h2>
+    </section>
+
+    <button type="button" id="reset">Reset</button>
+
+    <section class="history">
+      <h2>History</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
