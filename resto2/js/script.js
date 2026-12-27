@@ -1,4 +1,3 @@
-// 1. Menu hamburger
 const bouton = document.getElementById("btn-menu");
 const navigation = document.getElementById("navigation");
 
@@ -6,13 +5,11 @@ bouton.addEventListener("click", function () {
   const ouvert = navigation.classList.toggle("ouvert");
   bouton.setAttribute("aria-expanded", ouvert);
 });
-// Le menu se ferme quand on clique sur un lien
 navigation.addEventListener("click", function () {
   navigation.classList.remove("ouvert");
   bouton.setAttribute("aria-expanded", false);
 });
 
-// 2. Validation de la réservation
 const formulaire = document.getElementById("formulaire");
 const resultat = document.getElementById("resultat");
 
@@ -22,7 +19,7 @@ function afficher(message, type) {
 }
 
 formulaire.addEventListener("submit", function (evenement) {
-  evenement.preventDefault(); // la page ne se recharge pas
+  evenement.preventDefault(); 
 
   const nom = document.getElementById("nom").value.trim();
   const date = document.getElementById("date").value;
