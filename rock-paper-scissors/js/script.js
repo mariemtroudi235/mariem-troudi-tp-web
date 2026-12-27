@@ -1,14 +1,11 @@
 const choices = ["Rock", "Paper", "Scissors"];
-// Each move beats one other move
 const beats = { Rock: "Scissors", Paper: "Rock", Scissors: "Paper" };
 
-// Returns "win", "lose" or "draw" for the player
 function getResult(player, computer) {
   if (player === computer) return "draw";
   return beats[player] === computer ? "win" : "lose";
 }
 
-// Everything below works with the page
 if (typeof document !== "undefined") {
   const buttons = document.querySelectorAll(".choice");
   const modeBox = document.getElementById("first-to-five");
@@ -28,7 +25,7 @@ if (typeof document !== "undefined") {
   function showMessage(text, style) {
     message.textContent = text;
     message.className = style;
-    void message.offsetWidth; // restarts the animation
+    void message.offsetWidth; 
     message.classList.add("pop");
   }
 
@@ -45,13 +42,11 @@ if (typeof document !== "undefined") {
     moves.textContent = "You: " + player + " | Computer: " + computer;
     showMessage(texts[result], result);
 
-    // Add the newest round at the top of the history
     const item = document.createElement("li");
     item.className = result;
     item.textContent = "Round " + round + ": " + player + " vs " + computer + " (" + texts[result] + ")";
     historyList.prepend(item);
 
-    // First to 5: stop the game when someone reaches 5
     if (modeBox.checked && (playerScore === 5 || computerScore === 5)) {
       const playerWon = playerScore === 5;
       showMessage(playerWon ? "You Win the match! 🏆" : "You Lose the match!", playerWon ? "win" : "lose");
@@ -74,8 +69,7 @@ if (typeof document !== "undefined") {
     button.addEventListener("click", function () { play(button.dataset.choice); });
   });
   document.getElementById("reset").addEventListener("click", reset);
-  modeBox.addEventListener("change", reset); // changing mode starts a new game
+  modeBox.addEventListener("change", reset); 
 }
 
-// Lets us test the rules with Node.js (ignored by the browser)
 if (typeof module !== "undefined") module.exports = { getResult };
