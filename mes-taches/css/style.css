@@ -1,4 +1,4 @@
-/* Soft colors */
+
 :root { --bg: #eef0fb; --card: #fff; --text: #2f3150; --main: #6c63c7; --soft: #e8e6fa; --danger: #c4485f; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +27,6 @@ li.done label { text-decoration: line-through; color: #8d8fa8; }
 footer { margin-top: 16px; text-align: right; }
 button:disabled { opacity: .5; cursor: default; transform: none; }
 
-/* Phones */
 @media (max-width: 420px) {
   body { padding: 16px 10px; }
   .app { padding: 18px; }
