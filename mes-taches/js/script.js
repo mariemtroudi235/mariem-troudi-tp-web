@@ -1,4 +1,3 @@
-// Elements from the page
 const form = document.getElementById("task-form");
 const input = document.getElementById("task-input");
 const list = document.getElementById("task-list");
@@ -8,17 +7,14 @@ const emptyText = document.getElementById("empty");
 const clearButton = document.getElementById("clear");
 const filterButtons = document.querySelectorAll(".filter");
 
-// Load saved tasks (or start with an empty list)
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
 
-// Save the tasks, then redraw the page
 function update() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
   render();
 }
 
-// Show the tasks that match the selected filter
 function render() {
   list.innerHTML = "";
 
@@ -43,7 +39,7 @@ function render() {
 
     const label = document.createElement("label");
     label.htmlFor = checkbox.id;
-    label.textContent = task.text; // textContent is safe: text is never read as HTML
+    label.textContent = task.text; 
 
     const remove = document.createElement("button");
     remove.type = "button";
@@ -61,10 +57,9 @@ function render() {
   const remaining = tasks.filter(function (t) { return !t.done; }).length;
   counter.textContent = remaining + (remaining === 1 ? " task" : " tasks") + " remaining";
   emptyText.textContent = visible.length === 0 ? "No tasks to show." : "";
-  clearButton.disabled = remaining === tasks.length; // nothing completed
+  clearButton.disabled = remaining === tasks.length; 
 }
 
-// Add a new task
 form.addEventListener("submit", function (event) {
   event.preventDefault();
   const text = input.value.trim();
@@ -80,7 +75,6 @@ form.addEventListener("submit", function (event) {
   update();
 });
 
-// Change the filter
 filterButtons.forEach(function (button) {
   button.addEventListener("click", function () {
     filterButtons.forEach(function (b) { b.classList.remove("active"); });
@@ -90,7 +84,6 @@ filterButtons.forEach(function (button) {
   });
 });
 
-// Remove all completed tasks
 clearButton.addEventListener("click", function () {
   tasks = tasks.filter(function (t) { return !t.done; });
   update();
